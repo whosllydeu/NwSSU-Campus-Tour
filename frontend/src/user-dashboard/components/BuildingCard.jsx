@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Building2 } from "lucide-react";
-import { capitalize, DESC_FALLBACK } from '../utils/helpers';
+import { typeLabel, DESC_FALLBACK } from '../utils/helpers';
 import { resolveImage } from "../utils/assets";
 import { useUI } from "../context/UIContext";
 
@@ -44,7 +44,7 @@ export default function BuildingCard({ b }) {
       <div className="bldg-info">
         <h3>{b.name}</h3>
         <p className={desc ? undefined : 'desc-empty'}>{desc ? (desc.length > 90 ? `${desc.slice(0, 90)}…` : desc) : DESC_FALLBACK}</p>
-        <span className="bldg-tag">{capitalize(b.type)}{b.location ? ` · ${b.location}` : ''}</span>
+        <span className="bldg-tag">{typeLabel(b.type)}{b.location ? ` · ${b.location}` : ''}</span>
       </div>
     </div>
   );

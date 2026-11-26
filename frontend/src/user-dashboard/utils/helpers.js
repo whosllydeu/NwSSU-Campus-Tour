@@ -10,6 +10,10 @@ const TYPE_LABELS = {
   facility: 'Facility',
 };
 
+export function typeLabel(type) {
+  return TYPE_LABELS[type] || capitalize(type || '');
+}
+
 // One-line "what is this and what's inside" label (replaces raw coordinates).
 export function buildingSubtitle(b) {
   if (!b) return '';

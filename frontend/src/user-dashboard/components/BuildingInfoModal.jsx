@@ -9,7 +9,7 @@ import { useUI } from "../context/UIContext";
 import { useTour } from "../context/TourContext";
 import { useCampusData } from "../context/DataContext";
 import { resolveImage } from "../utils/assets";
-import { DESC_FALLBACK } from "../utils/helpers";
+import { DESC_FALLBACK, typeLabel } from "../utils/helpers";
 import BuildingPanoramaViewer from "./BuildingPanoramaViewer";
 import { getBuildingPanoramas, findBuildingTourId } from "../utils/panorama";
 
@@ -128,19 +128,21 @@ const BuildingInfoModal = ({ building, onClose, navigateLoading }) => {
                 <Building2 size={18} />
                 <div>
                   <span>Type</span>
+                  <strong>{typeLabel(building.type)}</strong>
+                </div>
+              </div>
+            )}
+            {Number.isFinite(Number(building.lat)) && Number.isFinite(Number(building.lng)) && (
+              <div className="building-info-card">
+                <MapPin size={18} />
+                <div>
+                  <span>Map coordinates</span>
                   <strong>
-                    {building.type.charAt(0).toUpperCase() +building.type.slice(1)}
+                    {Math.abs(Number(building.lat)).toFixed(5)}° {Number(building.lat) >= 0 ? 'N' : 'S'}, {Math.abs(Number(building.lng)).toFixed(5)}° {Number(building.lng) >= 0 ? 'E' : 'W'}
                   </strong>
                 </div>
               </div>
             )}
-            <div className="building-info-card">
-              <MapPin size={18} />
-              <div>
-                <span>Coordinates</span>
-                <strong>{building.lat}, {building.lng}</strong>
-              </div>
-            </div>
           </div>
           {Array.isArray(building.offices) &&
             building.offices.length > 0 && (

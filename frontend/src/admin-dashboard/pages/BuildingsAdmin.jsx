@@ -6,7 +6,7 @@ import FormModal from '../components/FormModal.jsx';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import { linkedDepartment } from '../utils/linkedDepartment.js';
 import { missingInfo } from '../utils/buildingCompleteness.js';
-import { BUILDING_TYPES } from '../data/adminData.js';
+import { BUILDING_TYPES, BUILDING_TYPE_LABELS } from '../data/adminData.js';
 import { resolveImage } from '../../user-dashboard/utils/assets';
 import {
   uploadBuildingImage,
@@ -23,7 +23,8 @@ const buildFields = (requireDesc) => [
     key: 'type',
     label: 'Type',
     type: 'select',
-    options: BUILDING_TYPES,
+    options: BUILDING_TYPES.map((t) => ({ value: t, label: BUILDING_TYPE_LABELS[t] })),
+    placeholder: 'Choose what kind of building this is…',
     required: true,
     help: 'Academic buildings are added to Department Management automatically.',
   },
@@ -80,7 +81,7 @@ const COLUMNS = [
     label: 'Type',
     render: (row) => (
       <span className={`ad-chip type-${row.type}`}>
-        {row.type}
+        {BUILDING_TYPE_LABELS[row.type] ? BUILDING_TYPE_LABELS[row.type].split(' (')[0] : row.type}
       </span>
     ),
   },

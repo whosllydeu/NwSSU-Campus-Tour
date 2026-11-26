@@ -502,8 +502,12 @@ const FormModal = ({ open, title, fields, initialValues, onSubmit, onClose, onUp
                   />
                 ) : field.type === 'select' ? (
                   <select value={values[field.key] ?? ''} disabled={submitting} onChange={(e) => handleChange(field.key, e.target.value)}>
-                    <option value="" disabled style={OPTION_STYLE}>Select…</option>
-                    {field.options.map((option) => <option key={option} value={option} style={OPTION_STYLE}>{option}</option>)}
+                    <option value="" disabled style={OPTION_STYLE}>{field.placeholder || `Choose ${String(field.label || 'an option').toLowerCase()}…`}</option>
+                    {field.options.map((option) => {
+                      const optValue = typeof option === 'object' ? option.value : option;
+                      const optLabel = typeof option === 'object' ? option.label : option;
+                      return <option key={optValue} value={optValue} style={OPTION_STYLE}>{optLabel}</option>;
+                    })}
                   </select>
                 ) : (
                   <input

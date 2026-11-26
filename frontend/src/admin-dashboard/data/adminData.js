@@ -17,3 +17,10 @@ export const seedBuildings = () => withIds(BUILDINGS);
 export const seedDepartments = () => withIds(DEPARTMENTS);
 
 export const BUILDING_TYPES = ['academic', 'admin', 'facility'];
+
+// Friendly names shown in dropdowns and tables (the stored value stays academic/admin/facility).
+export const BUILDING_TYPE_LABELS = {
+  academic: 'Academic building (college)',
+  admin: 'Administrative building (offices)',
+  facility: 'Campus facility (library, canteen, sports…)',
+};

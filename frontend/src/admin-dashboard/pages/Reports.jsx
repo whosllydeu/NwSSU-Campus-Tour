@@ -142,9 +142,9 @@ export default function Reports() {
             Building type
             <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
               <option value="all">All types</option>
-              <option value="academic">Academic</option>
-              <option value="admin">Admin</option>
-              <option value="facility">Facility</option>
+              <option value="academic">Academic buildings</option>
+              <option value="admin">Administrative buildings</option>
+              <option value="facility">Campus facilities</option>
             </select>
           </label>
           <label>

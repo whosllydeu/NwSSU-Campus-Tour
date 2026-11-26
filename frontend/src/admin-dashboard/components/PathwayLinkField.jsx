@@ -141,7 +141,7 @@ export default function PathwayLinkField({
             disabled={disabled}
             onChange={(e) => set({ pathwayNode: e.target.value })}
           >
-            <option style={OPTION_STYLE} value="">— Not connected —</option>
+            <option style={OPTION_STYLE} value="">— Not connected to a pathway photo —</option>
             {options.map((o) => (
               <option style={OPTION_STYLE} key={o.id} value={o.id}>{optionLabel(o)}</option>
             ))}
@@ -167,7 +167,7 @@ export default function PathwayLinkField({
             disabled={disabled || !v.pathwayNode}
             onChange={(e) => set({ entryImage: e.target.value })}
           >
-            <option style={OPTION_STYLE} value="">Select…</option>
+            <option style={OPTION_STYLE} value="">Choose the first 360° image inside…</option>
             {panoramas.map(({ key, item, index }) => (
               <option style={OPTION_STYLE} key={key} value={key}>
                 Image {index + 1}{item.caption ? ` — ${item.caption}` : ''}
