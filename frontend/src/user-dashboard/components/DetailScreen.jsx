@@ -1,6 +1,6 @@
 import { useUI } from '../context/UIContext';
 import { useCampusData } from '../context/DataContext';
-import { typeLabel, DESC_FALLBACK } from '../utils/helpers';
+import { capitalize } from '../utils/helpers';
 import { hasTour } from '../static/nwssuTour';
 import { resolveImage } from '../utils/assets';
 import { findBuildingTourId } from '../utils/panorama';
@@ -112,7 +112,7 @@ function BuildingDetail({ id }) {
         <HeroVisual photo={rawPhoto} kind="building" color={b.color} />
         <div className="ds-hero-content">
           <button className="ds-back-btn" onClick={closeDetail}>← Back</button>
-          <div className="ds-tag">{typeLabel(b.type || 'facility')}</div>
+          <div className="ds-tag">{capitalize(b.type || 'facility')} Building</div>
           <h1 className="ds-title">{b.name}</h1>
           <div className="ds-meta">
             {b.location && <div className="ds-meta-item">📍 {b.location}</div>}
@@ -139,7 +139,7 @@ function BuildingDetail({ id }) {
 
         <BuildingGallery building={b} />
 
-        <p className={`ds-desc${b.desc ? '' : ' desc-empty'}`}>{b.desc || DESC_FALLBACK}</p>
+        {b.desc && <p className="ds-desc">{b.desc}</p>}
 
         <div className="ds-sections">
           <Section title="🏢 Offices Inside" items={offices} />
@@ -226,13 +226,14 @@ function DeptDetail({ id }) {
 
         {building && <BuildingGallery building={building} />}
 
-        <p className={`ds-desc${building?.desc ? '' : ' desc-empty'}`}>{building?.desc || DESC_FALLBACK}</p>
+        {building?.desc && <p className="ds-desc">{building.desc}</p>}
 
         <div className="ds-sections">
           <Section title="🏢 Offices" items={offices} />
           <Section title="📚 Programs Offered" items={programs} />
           <Section title="👨‍🏫 Faculty Members" items={faculty} />
           <Section title="⭐ Student Officers" items={officers} />
+          <Section title="🏆 Student Organizations" items={organizations} />
         </div>
 
         {building && (
