@@ -233,7 +233,6 @@ function DeptDetail({ id }) {
           <Section title="📚 Programs Offered" items={programs} />
           <Section title="👨‍🏫 Faculty Members" items={faculty} />
           <Section title="⭐ Student Officers" items={officers} />
-          <Section title="🏆 Student Organizations" items={organizations} />
         </div>
 
         {building && (
